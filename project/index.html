@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d58bf">
+  <title>مغامرة أصدقاء الشمولية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=finish-center">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="screen intro-screen active" id="introScreen" aria-label="شاشة البداية">
+      <div class="top-chips">
+        <span class="date-chip">٣ ديسمبر</span>
+      </div>
+
+      <div class="hero-mascot" aria-label="شخصية كرتونية اسمها بصة">
+        <img src="assets/friends-cutout-outline.png" alt="ثلاث شخصيات مينيون تبتسم وتفرح">
+      </div>
+
+      <div class="intro-copy">
+        <span class="small-label">اليوم العالمي للإعاقة</span>
+        <h1>جاهز للمغامرة؟</h1>
+        <p>انضم إلينا في رحلة مليانة ألعاب وفرح! نتعلم كيف نلعب ونساعد ونحترم الجميع.</p>
+      </div>
+
+      <button class="primary-button" id="startButton" type="button">
+        <span>ابدأ الرحلة</span>
+        <b>←</b>
+      </button>
+      <p class="supervisor">بإشراف المعلمة ثامرة الثقفي</p>
+    </section>
+
+    <section class="screen learn-screen" id="learnScreen" aria-label="تعلم عن اليوم العالمي للإعاقة">
+      <div class="screen-top">
+        <button class="back-button" data-go="intro" type="button" aria-label="رجوع">×</button>
+        <span class="learn-chip">تعلم معنا</span>
+        <span class="learn-stars" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="learn-hero">
+        <div class="learn-mascot" aria-hidden="true">
+          <img src="assets/busa-character-cutout.png" alt="">
+        </div>
+        <div>
+          <p>اليوم العالمي للإعاقة</p>
+          <h2>كلنا نستحق فرصة للعيش!</h2>
+        </div>
+      </div>
+
+      <div class="learn-cards">
+        <article class="learn-card yellow-card">
+          <span class="learn-icon picture-icon" aria-hidden="true"><img src="assets/friends-share-cutout2.png?v=3" alt="شخصيتان تشاركان فرحهما"></span>
+          <div>
+            <h3>نختلف ونشارك</h3>
+            <p>قدراتنا مختلفة، والفرح أجمل للجميع.</p>
+          </div>
+        </article>
+        <article class="learn-card blue-card">
+          <span class="learn-icon picture-icon" aria-hidden="true"><img src="assets/friends-help-cutout.png?v=1" alt="شخصيتان تتعاونان وتتساعدان"></span>
+          <div>
+            <h3>نسهل الطريق</h3>
+            <p>الممرات الآمنة والمساعدة تجعلنا نصل إلى كل مكان.</p>
+          </div>
+        </article>
+        <article class="learn-card pink-card">
+          <span class="learn-icon picture-icon" aria-hidden="true"><img class="kindness-image" src="assets/friends-kind-cutout.png?v=1" alt="شخصيتان تتحدثان بلطف"></span>
+          <div>
+            <h3>نتحدث بلطف</h3>
+            <p>نسأل قبل المساعدة، ونحترم طريقة كل شخص.</p>
+          </div>
+        </article>
+      </div>
+
+      <button class="primary-button lime" id="startGameButton" type="button">
+        <span>ابدأ اللعب</span><b>←</b>
+      </button>
+    </section>
+
+    <section class="screen game-screen" id="gameScreen" aria-label="اللعبة">
+      <div class="screen-top">
+        <button class="back-button" data-go="learn" type="button" aria-label="رجوع">×</button>
+        <div class="progress-track"><span id="gameProgress"></span></div>
+        <div class="star-badge">⭐ <span id="starCount">٠</span></div>
+      </div>
+
+      <div class="game-heading">
+        <span class="game-kicker" id="gameKicker">اللعبة ١</span>
+        <h2 id="gameTitle">نسهل الطريق</h2>
+        <p id="gameInstruction">اختر المنحدر ليسهل وصول صديقنا إلى المدرسة</p>
+      </div>
+
+      <div class="game-board" id="gameBoard"></div>
+      <p class="game-feedback" id="gameFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="screen finish-screen" id="finishScreen" aria-label="النهاية">
+      <div class="celebrate-stars" aria-hidden="true">✦ ✦ ✦</div>
+      <div class="hero-mascot finish-mascot" aria-hidden="true">
+        <img src="assets/busa-character-cutout.png?v=2" alt="">
+      </div>
+      <p class="small-label">مهمة مكتملة</p>
+      <h2>أنت بطل الشمولية!</h2>
+      <p>جمعت النجوم وثبت أن اللعب أجمل للجميع.</p>
+      <button class="primary-button lime" id="certificateButton" type="button">
+        <span>استلم شهادتي</span><b>←</b>
+      </button>
+      <button class="again-button" id="againButton" type="button">ألعب مرة أخرى</button>
+    </section>
+  </main>
+
+  <dialog id="certificateDialog">
+    <form method="dialog" class="certificate-card">
+      <button class="dialog-close" value="cancel" type="submit" aria-label="إغلاق">×</button>
+      <div class="certificate-mascot" aria-hidden="true">
+        <img src="assets/friends-cutout-outline.png?v=2" alt="">
+      </div>
+      <p class="certificate-label">شهادة تقدير</p>
+      <h2>اكتب اسمك يا بطل</h2>
+      <label for="participantName">الاسم</label>
+      <input id="participantName" type="text" maxlength="40" placeholder="مثال: نورة">
+      <p class="name-error" id="nameError" role="alert"></p>
+      <button class="primary-button lime" id="downloadCertificate" type="button">
+        <span>حفظ الشهادة</span><b>↓</b>
+      </button>
+    </form>
+  </dialog>
+
+  <canvas id="certificateCanvas" width="1400" height="990" hidden></canvas>
+  <script src="script.js?v=cartoon-final"></script>
+</body>
+</html>
