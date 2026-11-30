@@ -12,10 +12,9 @@
 
 ## التشغيل
 
-من مجلد المشروع:
+من جذر المستودع:
 
 ```powershell
-cd project
 python -m http.server 4173
 ```
 
