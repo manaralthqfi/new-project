@@ -204,10 +204,15 @@ document.getElementById("downloadCertificate").addEventListener("click", () => {
     participantName.focus();
     return;
   }
-  generateCertificate(name);
+  const certificateWindow = window.open("", "_blank");
+  if (!certificateWindow) {
+    nameError.textContent = "تعذر فتح الشهادة. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.";
+    return;
+  }
+  generateCertificate(name, certificateWindow);
 });
 
-function generateCertificate(name) {
+function generateCertificate(name, certificateWindow) {
   const canvas = document.getElementById("certificateCanvas");
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#fbfaf6";
@@ -245,9 +250,51 @@ function generateCertificate(name) {
   ctx.fillText("بإشراف المعلمة ثامرة الثقفي", 700, 750);
   ctx.fillText("٣ ديسمبر", 700, 820);
 
-  const link = document.createElement("a");
-  link.download = `شهادة-${name}.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-  certificateDialog.close();
+  canvas.toBlob(blob => {
+    if (!blob) {
+      certificateWindow.close();
+      nameError.textContent = "تعذر إنشاء الشهادة. حاول مرة أخرى.";
+      return;
+    }
+
+    const certificateUrl = URL.createObjectURL(blob);
+    const safeName = name.replace(/[\\/:*?"<>|]/g, "-");
+    const escapedName = name.replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[character]);
+    const document = certificateWindow.document;
+    document.open();
+    document.write(`<!doctype html>
+      <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>شهادة ${escapedName}</title>
+          <style>
+            body { margin: 0; padding: 24px; background: #f3f1f8; color: #332d48; font: 16px Arial, sans-serif; text-align: center; }
+            main { max-width: 1000px; margin: 0 auto; }
+            img { display: block; width: 100%; height: auto; margin: 24px auto; box-shadow: 0 8px 32px #332d4830; }
+            a { display: inline-block; padding: 12px 24px; border-radius: 12px; background: #6954b8; color: white; font-weight: bold; text-decoration: none; }
+          </style>
+        </head>
+        <body>
+          <main>
+            <h1>شهادتك يا ${escapedName}</h1>
+            <a id="saveCertificate">حفظ الشهادة</a>
+            <img id="certificateImage" alt="شهادة ${escapedName}">
+          </main>
+        </body>
+      </html>`);
+    document.close();
+    document.getElementById("certificateImage").src = certificateUrl;
+    const saveLink = document.getElementById("saveCertificate");
+    saveLink.href = certificateUrl;
+    saveLink.download = `شهادة-${safeName}.png`;
+    certificateWindow.addEventListener("pagehide", () => URL.revokeObjectURL(certificateUrl), { once: true });
+    certificateDialog.close();
+  }, "image/png");
 }
